@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Roboto:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand Core */
+    --brand-dark: 210 50% 8.6%;
+    --brand-yellow: 42 100% 50%;
+    --brand-accent: 29 100% 50%;
+
+    /* Semantic Tokens */
+    --background: 240 10% 96%;
+    --foreground: 0 0% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+
+    --primary: 210 50% 8.6%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 42 100% 50%;
+    --secondary-foreground: 210 50% 8.6%;
+
+    --muted: 220 9% 46%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 29 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 42 100% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 50% 8.6%;
+    --foreground: 210 40% 98%;
+    --card: 210 50% 8.6%;
+    --card-foreground: 210 40% 98%;
+    --popover: 210 50% 8.6%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 42 100% 50%;
+    --primary-foreground: 210 50% 8.6%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 29 100% 50%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 42 100% 50%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Roboto', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Prevent horizontal overflow */
+body {
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--brand-accent));
+}
+
+/* Affiliations scroller animation */
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.affiliations-scroller {
+  animation: scrollLeft 40s linear infinite;
+}
+.affiliations-scroller:hover {
+  animation-play-state: paused;
+}
+
+/* Construction-themed animations */
+@keyframes blueprintDraw {
+  0% { stroke-dashoffset: 1000; opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.15; }
+}
+
+@keyframes craneSwing {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes brickBuild {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes dustFloat {
+  0% { transform: translateY(0) scale(1); opacity: 0.4; }
+  50% { transform: translateY(-30px) scale(1.3); opacity: 0.15; }
+  100% { transform: translateY(-60px) scale(0.8); opacity: 0; }
+}
+
+@keyframes hardhatBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-8px) rotate(-3deg); }
+  60% { transform: translateY(-4px) rotate(2deg); }
+}
+
+@keyframes gearSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes concretePour {
+  0% { clip-path: inset(100% 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes sparkWeld {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes scaffoldRise {
+  0% { transform: translateY(100%); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes measureLine {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-blueprint { animation: blueprintDraw 3s ease-out forwards; }
+.animate-crane { animation: craneSwing 4s ease-in-out infinite; transform-origin: top center; }
+.animate-brick-build { animation: brickBuild 0.6s ease-out forwards; }
+.animate-dust { animation: dustFloat 3s ease-out infinite; }
+.animate-measure { animation: measureLine 1.5s ease-out forwards; }
+.animate-hardhat { animation: hardhatBounce 2s ease-in-out infinite; }
+.animate-gear { animation: gearSpin 8s linear infinite; }
+.animate-concrete { animation: concretePour 1s ease-out forwards; }
+.animate-spark { animation: sparkWeld 1.5s ease-in-out infinite; }
+.animate-scaffold { animation: scaffoldRise 0.8s ease-out forwards; }
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Subtle glow pulse for accents */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--brand-yellow) / 0.4); }
+  50% { box-shadow: 0 0 0 8px hsl(var(--brand-yellow) / 0); }
+}
+.animate-glow { animation: glowPulse 2.5s ease-in-out infinite; }
+
+/* Parallax image hover */
+.construction-card-img {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.group:hover .construction-card-img {
+  transform: scale(1.08);
+}
+
+/* Blueprint grid overlay */
+.blueprint-grid {
+  background-image:
+    linear-gradient(hsl(var(--brand-yellow) / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--brand-yellow) / 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Tap highlight removal on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure images don't overflow */
+img, video {
+  max-width: 100%;
+}
